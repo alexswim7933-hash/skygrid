@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SKYGRID">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="SKYGRID">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#000308">
+<title>SKYGRID — Light-Jet Combat</title>
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="stylesheet" href="style.css?v=41">
+<script type="importmap">
+{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}
+</script>
+<script>/* PWA: offline cache. ?nosw=1 disables + clears it (debug). */
+if('serviceWorker' in navigator){
+  if(/[?&]nosw=1/.test(location.search)){navigator.serviceWorker.getRegistrations().then(r=>r.forEach(x=>x.unregister()));caches.keys().then(k=>k.forEach(x=>caches.delete(x)));}
+  else addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>{r.update&&r.update();}).catch(e=>console.warn('SW',e)));
+}</script>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<canvas id="hud2d"></canvas>
+<div id="hud" class="hidden">
+  <div id="lvl"><span class="lv">LVL</span><b id="lvlNum">1</b><span id="missionName">AIRFIELD</span></div>
+  <div id="obj">TAKE OFF</div>
+  <div id="hpWrap"><div class="lab">INTEGRITY</div><div id="hpBar"><i id="hpFill"></i></div><div id="repairWrap" title="REPAIR"><i id="repairFill"></i></div><div id="boostWrap"><div id="boostBar"><i id="boostFill"></i></div><span class="lab">BOOST</span></div></div>
+  <div id="score"><span id="kills">0</span><small>DEREZZED</small></div>
+  <canvas id="minimap" width="280" height="280"></canvas>
+  <div id="readout"><div>SPD <b id="spd">0</b></div><div>ALT <b id="alt">0</b></div></div>
+  <div id="throttle"><div class="lab">THR</div><div id="thrTrack"><i id="thrFill"></i><span id="thrKnob"></span></div><b id="thrVal">0%</b></div>
+  <div id="fire"><span>FIRE</span></div>
+  <div id="boost"><span>BOOST</span></div>
+  <div id="rollBtn" class="mbtn"><span>ROLL</span></div>
+  <div id="loopBtn" class="mbtn"><span>LOOP</span></div>
+  <div id="camBtn" class="mbtn" aria-pressed="false"><span>CAM</span></div>
+  <div id="jumpBtn" class="mbtn"><span>JUMP</span></div>
+  <div id="driftBtn" class="mbtn"><span>DRIFT</span></div>
+  <div id="trailBtn" class="mbtn on"><span>TRAIL</span></div>
+  <div id="stick"><i></i></div>
+  <button id="pauseBtn" class="small">II</button>
+  <div id="msg"></div>
+  <div id="warn"></div>
+  <div id="vignette"></div>
+  <div id="skipHint">TAP TO SKIP</div>
+</div>
+<div id="lost" class="screen hidden" style="z-index:9"><div class="panel"><div class="title" style="font-size:24px">GRAPHICS RESET</div><div class="sub">THE BROWSER RELEASED THE GPU · RECOVERING AT LOW QUALITY</div><div id="lostBtns"><button id="lostBtn" class="hidden" onclick="location.reload()">RELOAD</button></div></div></div>
+<div id="rotateHint" aria-hidden="true"><i></i><span>ROTATE FOR BEST EXPERIENCE</span></div>
+<div id="tools"><button id="muteBtn" class="small">SND: ON</button><button id="gfxBtn" class="small">GFX</button><button id="tiltBtn" class="small">TILT: OFF</button><button id="fsBtn" class="small hidden">FULL</button></div>
+<div id="hsHint" class="hidden" aria-hidden="true"><span>ADD TO HOME SCREEN FOR FULL SCREEN</span><button type="button" id="hsHintX" aria-label="dismiss">×</button></div>
+<div id="screen" class="screen">
+  <div class="panel">
+    <div class="title">SKY<span>GRID</span></div>
+    <div class="sub">LIGHT-JET COMBAT · PROTOTYPE</div>
+    <div id="screenBody"></div>
+    <div id="screenBtns"></div>
+  </div>
+</div>
+<script type="module" src="game.js?v=41"></script>
+</body>
+</html>

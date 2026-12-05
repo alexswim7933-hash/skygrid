@@ -1,0 +1,13 @@
+Aeon: Sci-Fi Sound Bundle
+Publisher: Shapeforms (Shapeforms Audio)
+Source: Unity Asset Store, package id 303809
+License: Unity Asset Store Single Entity license (order 2476097093998)
+
+These files are compact, edited in-game cues derived from the licensed library.
+They are not the original sound library and must not be redistributed, resold,
+uploaded as a pack, or reused to build a competing sound library.
+
+See the Unity Asset Store EULA and the Shapeforms license terms that shipped
+with the purchase. SKYGRID includes only this small in-game subset. Raw WAV
+sources from the library are not in this folder and must not be committed or
+deployed.
